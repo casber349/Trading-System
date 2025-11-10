@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <title id="page-title">Quant Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1 id="main-title">載入中...</h1>
+        <p class="description" id="config-desc">載入參數中...</p>
+
+        <div class="card query-card">
+            <label for="query-input">請輸入你的問題</label>
+            <textarea id="query-input" placeholder="例如：我該如何操作 NVDA 的部位?"></textarea>
+            <button id="analyze-button">執行即時分析</button>
+        </div>
+        
+        <div id="loading" class="card loading-card" style="display: none;">
+            <div class="spinner"></div>
+            <p>分析中，請稍候...</p>
+        </div>
+
+        <div class="card result-card" id="analysis-result" style="display: none;">
+            <h2>📊 最新分析結果</h2>
+            <div class="scores">
+                <p><strong>技術分數 (TechScore):</strong> <span id="tech-score"></span></p>
+                <p><strong>情緒分數 (Sentiment):</strong> <span id="sentiment-score"></span></p>
+                <p class="final-score"><strong>綜合分數 (BuyScore):</strong> <span id="buy-score"></span></p>
+            </div>
+            <p class="action-box"><strong>機器決策:</strong> <span id="action-text"></span></p>
+
+            <div class="explanation">
+                <h3>🤖 Gemini 建議</h3>
+                <pre id="explanation-text"></pre>
+            </div>
+            <div class="tech-details">
+                <h3>詳細指標</h3>
+                <pre id="tech-details-text"></pre>
+            </div>
+            <div class="sentiment-counts">
+                <h3>情緒統計</h3>
+                <p>正面: <span id="pos-count"></span>, 中立: <span id="neu-count"></span>, 負面: <span id="neg-count"></span></p>
+            </div>
+        </div>
+
+        <div class="card plots-card">
+            <h2>📈 回測績效 (Backtest Performance)</h2>
+            <p id="backtest-period">載入回測圖表中...</p>
+            <img id="equity-plot" style="display:none;" alt="Strategy Equity Curve">
+            <img id="trades-plot" style="display:none;" alt="Trade Signals">
+        </div>
+
+    </div>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
